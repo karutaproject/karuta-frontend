@@ -4505,7 +4505,9 @@ g_actions['variable-table'] = function (node)
 	var text = getvarvals($("text",node));
 	if (text=="")
 		text = getTxtvals($("text",node));
-	var varlabel = $(node).attr("varlabel");
+	const varlabel = $(node).attr("varlabel");
+	if (g_variables[varlabel]==undefined)
+		g_variables[varlabel] = [];
 	g_variables[varlabel][g_variables[varlabel].length] = text;
 	$("#batch-log").append("<br>- Variable "+varlabel+" = "+text);
 	//-----------------------------------

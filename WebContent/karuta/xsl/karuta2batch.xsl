@@ -1131,7 +1131,7 @@
 		</xsl:variable>
 
 		<xsl:variable name="source">
-			<xsl:value-of select=".//asmContext[metadata/@semantictag='uuid']/asmResource[@xsi_type='Field']/text[@lang=$lang]"></xsl:value-of>
+			<xsl:value-of select=".//*[metadata/@semantictag='subsection-source']//asmContext[metadata/@semantictag='uuid']/asmResource[@xsi_type='Field']/text[@lang=$lang]"></xsl:value-of>
 		</xsl:variable>
 			<update-proxy-byid type='Proxy' select="{$destination}"  not-error="{$not-error}">
 			<source>

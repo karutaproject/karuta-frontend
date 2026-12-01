@@ -2,8 +2,8 @@
 var karuta_version = "@project.version@";
 var karuta_date = "@build.timestamp@";
 
-const karuta_version_eportfolium = 'eportfolium-3.143.0';
-const karuta_date_eportfolium = '2026-11-21';
+const karuta_version_eportfolium = 'eportfolium-3.144.1';
+const karuta_date_eportfolium = '2026-12-01';
 
 var karuta_backend_version = "?";
 var karuta_backend_date = "?";
@@ -200,3 +200,5 @@ var karuta_fileserver_date = "?";
 // 3.141.1 FIX - GetGetResource and groups - 2026-11-18 09:53:58
 // 3.142.0 FEAT- ROME French competencies repository access - 2026-11-20 05:46:11
 // 3.143.0 FEAT- Portfolios list optimization - 2026-11-21 11:19:25
+// 3.144.0 FEAT- Batch - new element variable-table - 2026-11-26 10:54:41
+// 3.144.1 FIX- Batch - update-proxy-byid - 2026-12-01 06:15:13
