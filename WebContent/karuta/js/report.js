@@ -1187,10 +1187,11 @@ g_report_actions['for-each-usergroup'] = function (destid,action,no,data)
 					g_variables['current_usergroup_id'] = groupid;
 					g_variables['current_usergroup_label'] = $(usergroups_list[i].attributes['label']).text();
 					let actions = $(action).children();
-					for (let i=0; i<actions.length;i++){
-						let tagname = $(actions[i])[0].tagName;
-						g_report_actions[tagname](destid,actions[i],no+j.toString()+'-'+i.toString(),groupid);
+					for (let k=0; k<actions.length;k++){
+						let tagname = $(actions[k])[0].tagName;
+						g_report_actions[tagname](destid,actions[k],no+j.toString()+'-'+k.toString(),groupid);
 					};
+					j++;
 				}
 					//------------------------------------
 			}
