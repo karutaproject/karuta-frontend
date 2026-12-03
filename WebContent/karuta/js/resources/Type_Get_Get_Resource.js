@@ -888,15 +888,8 @@ UIFactory["Get_Get_Resource"].prototype.parse = function(destid,type,langcode,da
 			if (portfoliocode.indexOf("#portfoliogroup")<0 && target=="portfoliolabel") {
 					code = $("code",$("asmRoot>asmResource[xsi_type='nodeRes']",nodes[i])).text();
 					libelle = $("label[lang='"+languages[langcode]+"']",$("asmRoot>asmResource[xsi_type='nodeRes']",nodes[i])[0]).text();
-			} else {
-				if ($("asmResource",nodes[i]).length==3)
-					resource = $("asmResource[xsi_type!='nodeRes'][xsi_type!='context']",nodes[i]); 
-				else
-					resource = $("asmResource[xsi_type='nodeRes']",nodes[i]);
-				if (resource.length>0) {
-					code = $('code',resource).text();
-					libelle = $(srce+"[lang='"+languages[langcode]+"']",resource).text();
-				} else { // users, portfolios, usergroup or portfoliogroup
+			} else if (portfoliocode.indexOf("#persongroup")>-1) {
+				// users, portfolios, usergroup or portfoliogroup
 					if (target=="first-last-name" || target=="personlabel") {
 						if (portfoliocode=="#group" || portfoliocode=="#persons") {
 							code = '@'+$(nodes[i]).attr('id');
@@ -928,6 +921,14 @@ UIFactory["Get_Get_Resource"].prototype.parse = function(destid,type,langcode,da
 						code = $(nodes[i]).attr("id");
 						libelle = $('label',nodes[i]).text();
 					}
+			} else {
+				if ($("asmResource",nodes[i]).length==3)
+					resource = $("asmResource[xsi_type!='nodeRes'][xsi_type!='context']",nodes[i]); 
+				else
+					resource = $("asmResource[xsi_type='nodeRes']",nodes[i]);
+				if (resource.length>0) {
+					code = $('code',resource).text();
+					libelle = $(srce+"[lang='"+languages[langcode]+"']",resource).text();
 				}
 			}
 			tableau1[tableau1.length] = [code,libelle,nodes[i]];
@@ -977,7 +978,7 @@ UIFactory["Get_Get_Resource"].prototype.parse = function(destid,type,langcode,da
 			$(select).append($(select_item));
 		}
 		//---------------------
-		if (target=="label" || target=="grouplabel" || target=="first-last-name" || target=="last-first-name" ||target=="portfoliolabel") {
+		if (target=="label" || target=="grouplabel" || target=="first-last-name" || target=="last-first-name" ||target=="portfoliolabel" ||target=="personlabel") {
 			for ( let i = 0; i < newTableau1.length; i++) {
 				//------------------------------
 				const uuid = $(newTableau1[i][2]).attr('id');
@@ -985,7 +986,7 @@ UIFactory["Get_Get_Resource"].prototype.parse = function(destid,type,langcode,da
 				const value = code;
 				const label = newTableau1[i][1];
 				let style = "";
-				if (target!='grouplabel' && target!="first-last-name" && target!="last-first-name" && target!="portfoliolabel") {
+				if (target!='grouplabel' && target!="first-last-name" && target!="last-first-name" && target!="portfoliolabel" && target!="personlabel") {
 					//------------------------------
 					if ($("asmResource",newTableau1[i][2]).length==3) {
 						style = UIFactory.Node.getDataContentStyle(newTableau1[i][2].querySelector("metadata-epm"));

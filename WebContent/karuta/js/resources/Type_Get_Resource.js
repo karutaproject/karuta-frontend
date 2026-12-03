@@ -694,17 +694,24 @@ UIFactory["Get_Resource"].prototype.displayEditor = function(destid,type,langcod
 			if (cachable && g_Get_Resource_caches[queryattr_value]!=undefined && g_Get_Resource_caches[queryattr_value]!="")
 				self.parse(destid,type,langcode,g_Get_Resource_caches[queryattr_value],disabled,srce,resettable,target,semtag,multiple_tags,portfoliocode,semtag2,cachable);
 			else {
-				$.ajax({
-					async: false,
-					type : "GET",
-					dataType : "xml",
-					url : serverBCK_API+"/portfolios?active=1&search=" + semtag,
-					success : function(data) {
-							if (cachable)
-								g_Get_Resource_caches[queryattr_value] = data;
-							self.parse(destid,type,langcode,data,disabled,srce,resettable,target,semtag,multiple_tags,portfoliocode,semtag2,cachable);
-					}
-				});
+				if (semtag.indexOf("function:")>-1) {
+					semtag = replaceVariable(semtag.replaceAll("!","'"));
+					const f = semtag.substring(9);
+					const data = eval(f);
+					self.parse(destid,type,langcode,data,disabled,srce,resettable,target,semtag,multiple_tags,portfoliocode,semtag2,cachable);
+				} else {
+					$.ajax({
+						async: false,
+						type : "GET",
+						dataType : "xml",
+						url : serverBCK_API+"/portfolios?active=1&search=" + semtag,
+						success : function(data) {
+								if (cachable)
+									g_Get_Resource_caches[queryattr_value] = data;
+								self.parse(destid,type,langcode,data,disabled,srce,resettable,target,semtag,multiple_tags,portfoliocode,semtag2,cachable);
+						}
+					});
+				}
 			}
 		//----------------- List of portfolio of a group----------------------------
 		} else if (queryattr_value.indexOf("#portfoliogroup")>-1) {
@@ -822,7 +829,7 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 	if (nodes.length==0)
 		nodes = $("group",data);
 	//-----
-	if (nodes.length==0 || portfoliocode=="#persongroup") {
+	if (nodes.length==0 && portfoliocode=="#persongroup") {
 			nodes = [];
 			const users = $("user",data);
 			for ( var i = 0; i < $(users).length; i++) { // test if user exists anymore
@@ -848,13 +855,18 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 			}
 		}
 	//-----
-	if (nodes.length==0 || portfoliocode=="#portfoliogroup")
-		nodes = $("portfolio",data);
+	if (nodes.length==0 || portfoliocode=="#portfoliogroup" || portfoliocode=="#portfolios") {
+		if (semtag.indexOf("function:")>-1) {
+			nodes = data;
+		} else {
+			nodes = $("portfolio",data);
+		}
+	}
 	//-----Node ordering-------------------------------------------------------
 	let tableau1 = new Array();
 	let tableau2 = new Array();
 	let sorton = 1; // by default sort on code
-	for ( var i = 0; i < $(nodes).length; i++) {
+	for ( let i = 0; i < $(nodes).length; i++) {
 		//--------------------------
 		const langnotvisible = ($("metadata-wad",nodes[i]).attr('langnotvisible')==undefined)?'':$("metadata-wad",nodes[i]).attr('langnotvisible');
 		const seestart = ($("metadata-wad",nodes[i]).attr('seestart')==undefined)?'':$("metadata-wad",nodes[i]).attr('seestart');
@@ -868,7 +880,7 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 			let resource = null;
 			let code = "";
 			let libelle = "";
-			if (portfoliocode!="#portfoliogroup" && target=="portfoliolabel") {
+			if (portfoliocode!="#portfoliogroup" && target=="portfoliolabel" && semtag.indexOf("function:")<0) {
 					code = $("code",$("asmRoot>asmResource[xsi_type='nodeRes']",nodes[i])).text();
 					libelle = $("label[lang='"+languages[langcode]+"']",$("asmRoot>asmResource[xsi_type='nodeRes']",nodes[i])[0]).text();
 			} else {
@@ -902,11 +914,16 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 							libelle = Users_byid[userid].lastname+ " " + Users_byid[userid].firstname;
 							sorton = 2; //on trie sur lastname
 						}
-					} else if (portfoliocode=="#portfoliogroup") {
+					} else if (portfoliocode=="#portfoliogroup" || portfoliocode=="#portfolios") {
+						if (semtag.indexOf("function:")>-1) {
+							code = portfolios_byid[nodes[i]].getCode();
+							libelle = portfolios_byid[nodes[i]].getLabel();
+						} else {
 							const id = $(nodes[i]).attr("id");
 							UIFactory.Portfolio.load(id);
 							code = portfolios_byid[id].getCode();
 							libelle = portfolios_byid[id].getLabel();
+						}
 					} else {
 						code = $(nodes[i]).attr("id");
 						libelle = $('label',nodes[i]).text();
