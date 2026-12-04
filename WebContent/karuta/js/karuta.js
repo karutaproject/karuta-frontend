@@ -272,6 +272,8 @@ function getNavBar(type,portfolioid,edit)
 				html += " 		</a>";
 				html += "		<div class='dropdown-menu dropdown-menu-right' aria-labelledby='userDropdown'>";
 				html += "				<a class='dropdown-item' href=\"javascript:UIFactory['User'].callChangePassword()\">"+karutaStr[LANG]['change_password']+"</a>";
+				if (typeof g_login_code !== "undefined" && g_login_code=='sms')
+					html += "			<a class='dropdown-item' href=\"javascript:UIFactory['User'].callChangePhoneNumber()\">"+karutaStr[LANG]['change_phone_number']+"</a>";
 				if ((USER.creator && !USER.limited)  && !USER.admin)
 					html += "			<a class='dropdown-item' href=\"javascript:UIFactory['User'].callCreateTestUser()\">"+karutaStr[LANG]['create-test-user']+"</a>";
 				html += "		</div>";
@@ -2341,6 +2343,7 @@ function setVariables(data)
 //==================================
 {
 	//--------------------------
+	g_variables["USER.id"] = USER.id;
 	g_variables["USER.login"] = USER.username;
 	g_variables["USER.lastname"] = USER.lastname;
 	g_variables["USER.firstname"] = USER.firstname;

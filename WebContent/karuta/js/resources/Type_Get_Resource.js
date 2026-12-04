@@ -829,7 +829,7 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 	if (nodes.length==0)
 		nodes = $("group",data);
 	//-----
-	if (nodes.length==0 && portfoliocode=="#persongroup") {
+	if (portfoliocode=="#persongroup") {
 			nodes = [];
 			const users = $("user",data);
 			for ( var i = 0; i < $(users).length; i++) { // test if user exists anymore
@@ -855,7 +855,7 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 			}
 		}
 	//-----
-	if (nodes.length==0 || portfoliocode=="#portfoliogroup" || portfoliocode=="#portfolios") {
+	if (portfoliocode=="#portfoliogroup" || portfoliocode=="#portfolios") {
 		if (semtag.indexOf("function:")>-1) {
 			nodes = data;
 		} else {
@@ -898,7 +898,8 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 							libelle = $("firstname",nodes[i]).text()+ " "+$("lastname",nodes[i]).text();
 						} else if (portfoliocode=="#persongroup") {
 							const userid = $(nodes[i]).attr("id");
-//							UIFactory.User.load(userid);
+							if (Users_byid[userid]==undefined)
+								UIFactory.User.load(userid);
 							code = Users_byid[userid].username;
 							libelle =Users_byid[userid].firstname+" " +Users_byid[userid].lastname;
 							sorton = 1; //on trie sur lastname
@@ -909,7 +910,8 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 							libelle = $("lastname",nodes[i]).text()+ " "+$("firstname",nodes[i]).text();
 						} else if (portfoliocode=="#persongroup") {
 							const userid = $(nodes[i]).attr("id");
-//							UIFactory.User.load(userid);
+							if (Users_byid[userid]==undefined)
+								UIFactory.User.load(userid);
 							code = Users_byid[userid].username;
 							libelle = Users_byid[userid].lastname+ " " + Users_byid[userid].firstname;
 							sorton = 2; //on trie sur lastname
@@ -920,7 +922,8 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 							libelle = portfolios_byid[nodes[i]].getLabel();
 						} else {
 							const id = $(nodes[i]).attr("id");
-							UIFactory.Portfolio.load(id);
+							if (portfolios_byid[id]==undefined)
+								UIFactory.Portfolio.load(id);
 							code = portfolios_byid[id].getCode();
 							libelle = portfolios_byid[id].getLabel();
 						}

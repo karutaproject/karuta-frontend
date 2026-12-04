@@ -2,8 +2,8 @@
 var karuta_version = "@project.version@";
 var karuta_date = "@build.timestamp@";
 
-const karuta_version_eportfolium = 'eportfolium-3.145.0';
-const karuta_date_eportfolium = '2026-12-03';
+const karuta_version_eportfolium = 'eportfolium-3.146.0';
+const karuta_date_eportfolium = '2026-12-04';
 
 var karuta_backend_version = "?";
 var karuta_backend_date = "?";
@@ -204,3 +204,4 @@ var karuta_fileserver_date = "?";
 // 3.144.1 FIX- Batch - update-proxy-byid - 2026-12-01 06:15:13
 // 3.144.2 FIX- Batch - for-each-usergroup - 2026-12-02 02:05:27
 // 3.145.0 FEAT Menu Get_multiple - function can be used in semtag - 2026-12-03 02:32:15
+// 3.146.0 FEAT - Utilities - 2026-12-04 01:53:26

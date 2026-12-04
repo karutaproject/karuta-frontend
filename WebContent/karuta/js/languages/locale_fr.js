@@ -58,6 +58,7 @@ karutaStr['fr']['confirm-delete']="Voulez-vous vraiment supprimer ? Cette action
 karutaStr['fr']['confirm-submit']="Voulez-vous soumettre ? Vous ne pourrez plus modifier ou supprimer. Cette action est irréversible.";
 karutaStr['fr']['password-old']="Ancien mot de passe";
 karutaStr['fr']['password-new']="Nouveau mot de passe";
+karutaStr['fr']['phone-number']="Numéro de cellulaire";
 karutaStr['fr']['import']="Importer";
 karutaStr['fr']['instance']="Instancier";
 karutaStr['fr']['reload']="Reload";
@@ -451,8 +452,11 @@ karutaStr['fr']['other']="Autre";
 karutaStr['fr']['delete-temporary-users']="Supprimer tous";
 karutaStr['fr']['delete-empty-users']="Supprimer la sélection";
 karutaStr['fr']['c-a-s']="C/A/S/P";
-karutaStr['fr']['too-much-users']="Il y a plus de 200 utilisateurs actifs. Cliquez sur le bouton 'Voir' pour les afficher ou faites une recherche ci-dessus."
-karutaStr['fr']['new-code']="Envoyez votre login. Vous recevrez une code pour vous connecter."
+karutaStr['fr']['too-much-users']="Il y a plus de 200 utilisateurs actifs. Cliquez sur le bouton 'Voir' pour les afficher ou faites une recherche ci-dessus.";
+karutaStr['fr']['new-code']="Envoyez votre login. Vous recevrez une code pour vous connecter.";
+karutaStr['fr']['change_phone_number']="Changer le numéro de téléphone.";
+karutaStr['fr']['confirm-string']="Vous allez recevoir un numéro de confiration à saisir ci-dessous.";
+karutaStr['fr']['confirm-number']="Numéro de confirmation";
 
 //=========================================
 //========== ROLES ========================

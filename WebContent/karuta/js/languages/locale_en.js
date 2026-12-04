@@ -58,6 +58,7 @@ karutaStr['en']['confirm-delete']="Do you want to delete? This action cannot be 
 karutaStr['en']['confirm-submit']="Do you want to submit? This action cannot be undone.";
 karutaStr['en']['password-old']="Old Password";
 karutaStr['en']['password-new']="New Password";
+karutaStr['en']['phone-number']="Cellphone Number";
 karutaStr['en']['import']="Import";
 karutaStr['en']['instance']="Instantiate";
 karutaStr['en']['reload']="Reload";
@@ -453,6 +454,9 @@ karutaStr['en']['delete-empty-users']="Delete Selection";
 karutaStr['en']['c-a-s']="D/A/Su/Sh";
 karutaStr['en']['too-much-users']="There are more than 200 users. Click 'See' button to display them or search using the input above."
 karutaStr['en']['new-code']="Send your login.You will receive a code to connect."
+karutaStr['en']['change_phone_number']="Change Phone Number."
+karutaStr['en']['confirm-string']="You will receive a confirmation number to enter below.";
+karutaStr['en']['confirm-number']="Confirmation number";
 
 //=========================================
 //========== ROLES ========================

@@ -191,6 +191,23 @@ UIFactory.User.load = function(userid,type)
 }
 
 //==================================
+UIFactory.User.getid_bylogin = function(login,type) 
+//==================================
+{
+	let result = "";
+	$.ajax({
+		async: false,
+		type : "GET",
+		dataType : "xml",
+		url : serverBCK_API+"/users?username="+login,
+		success : function(data) {
+			result = $("user",data).attr("id");
+		}
+	});
+	return result;
+}
+
+//==================================
 UIFactory["User"].parse_add = function(data) 
 //==================================
 {
@@ -1316,6 +1333,88 @@ UIFactory["User"].callChangePassword = function()
 	var html = "";
 	html += "<form id='metadata' class='form-horizontal'>";
 	html += UIFactory["User"].getPasswordCreator();
+	html += "</form>";
+	$("#edit-window-body").html(html);
+	//--------------------------
+	$('#edit-window').modal('show');
+
+}
+
+//==================================
+UIFactory["User"].changePhoneNumber = function()
+//==================================
+{
+	try {
+		const number = "%2B1" + $("#user_phone-number").val().replaceAll("-","").replace(/\s+/g, "");
+		
+		const url = serverBCK+"/sms/register?number=" + number;
+		$.ajax({
+			async:false,
+			type : "POST",
+			contentType: "application/x-www-form-urlencoded",
+			url : url,
+			success : function(data) {
+				alertHTML(karutaStr[LANG]['saved']);
+			},
+			error : function(data) {
+				alertHTML(karutaStr[LANG]['saved']);
+			}
+		});
+	}
+	catch (e) {
+		alertHTML(karutaStr[LANG]['saved']);
+	}
+};
+
+//==================================
+UIFactory["User"].comfirmPhoneNumber = function()
+//==================================
+{
+	try {
+		const number = $("#user_comfirm-number").val();
+		const url = serverBCK+"/sms/comfirm?number=" + number;
+		$.ajax({
+			async:false,
+			type : "POST",
+			contentType: "application/x-www-form-urlencoded",
+			url : url,
+			success : function(data) {
+				alertHTML(karutaStr[LANG]['saved']);
+			},
+			error : function(data) {
+				alertHTML(karutaStr[LANG]['saved']);
+			}
+		});
+	}
+	catch (e) {
+		alertHTML(karutaStr[LANG]['saved']);
+	}
+};
+
+//==================================
+UIFactory["User"].callChangePhoneNumber = function()
+//==================================
+{
+	const js1 = "$('#edit-window').modal('hide')";
+	const js2 = "UIFactory.User.changePhoneNumber()";
+	const js3 = "UIFactory.User.comfirmPhoneNumber()";
+	const footer = "<button class='btn' onclick=\""+js1+";\">"+karutaStr[LANG]['Close']+"</button>";
+	$("#edit-window-footer").html(footer);
+	$("#edit-window-title").html(karutaStr[LANG]['change_phone_number']);
+	$("#edit-window-type").html("");
+	var html = "";
+	html += "<form id='metadata' class='form-horizontal'>";
+	html += "<div class='form-group row'>";
+	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone-number']+"</label>";
+	html += "  <div class='col-5'><input class='form-control' id='user_phone-number' type='text'></div>";
+	html += "  <div class='col-4'><button class='btn' onclick=\""+js2+";\">"+karutaStr[LANG]['Change']+"</button></div>";
+	html += "</div>";
+	html += "<div>" + karutaStr[LANG]['confirm-string'] + "</div><br>";
+	html += "<div class='form-group row'>";
+	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['confirm-number']+"</label>";
+	html += "  <div class='col-5'><input class='form-control' id='user_comfirm-number' type='text'></div>";
+	html += "  <div class='col-4'><button class='btn' onclick=\""+js3+";\">"+karutaStr[LANG]['button-send']+"</button></div>";
+	html += "</div>";
 	html += "</form>";
 	$("#edit-window-body").html(html);
 	//--------------------------
