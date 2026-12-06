@@ -595,6 +595,7 @@ g_actions['for-each-tree'] = function (node)
 					currentnode: [], // current node stack
 					lastimported: [], // imported node stack
 				}
+				g_variables['treeid'] = portfolio.id;
 				g_variables['treecode'] = portfolio.code;
 				g_variables['treelabel'] = portfolio.label;
 				const treeref = $(node).attr('id');
@@ -627,6 +628,7 @@ g_actions['for-each-tree'] = function (node)
 						currentnode: [], // current node stack
 						lastimported: [], // imported node stack
 					}
+					g_variables['treeid'] = portfolio.id;
 					g_variables['treecode'] = portfolio.code;
 					g_variables['treelabel'] = portfolio.label;
 					const treeref = $(node).attr('id');
@@ -664,6 +666,7 @@ g_actions['for-each-tree'] = function (node)
 						currentnode: [], // current node stack
 						lastimported: [], // imported node stack
 					}
+					g_variables['treeid'] = portfolio.id;
 					g_variables['treecode'] = portfolio.code;
 					g_variables['treelabel'] = portfolio.label;
 					const treeref = $(node).attr('id');
@@ -2433,8 +2436,6 @@ g_actions['unshare-tree'] = function unshareTree(node)
 //=================================================
 {
 	var ok = false;
-	var role = "";
-	var user = "";
 	var treeref = $(node).attr("select");
 	var role = getTxtvals($("role",node));
 	var user = getTxtvals($("user",node));
@@ -4694,6 +4695,7 @@ g_actions['for-each-node'] = function (node)
 		srce_treeref = srce_treeref.substring(0,srce_treeref.indexOf("."));
 	var srce_semtag = source.substring(srce_idx+1);
 	srce_semtag = replaceBatchVariable(replaceVariable(srce_semtag))
+	$("#batch-log").append("<br>- for-each-node "+srce_semtag);
 	//------------- source -----------------------
 	if (source.indexOf('#current_node')+source.indexOf('#uuid')>-2){
 		//---------------------------
@@ -4730,6 +4732,7 @@ g_actions['for-each-node'] = function (node)
 				if (srce_treeref!="" && g_trees[srce_treeref]!=undefined)
 					lastimported = g_trees[srce_treeref].lastimported[g_trees[srce_treeref].lastimported.length-1];
 				for (let i=0; i<nodes.length; i++){
+					$("#batch-log").append("<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--------- node :"+(i+1)+" - "+srce_semtag);
 					let nodeid = $(nodes[i]).attr('id');
 					if (nodeid==undefined)
 						nodeid = nodes[i];
@@ -4793,6 +4796,7 @@ g_actions['for-each-node'] = function (node)
 				if (srce_treeref!="")
 					lastimported = g_trees[srce_treeref].lastimported[g_trees[srce_treeref].lastimported.length-1];
 				for (let i=0; i<nodes.length; i++){
+					$("#batch-log").append("<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--------- node : "+(i+1)+" - "+srce_semtag);
 					const nodeid = $(nodes[i]).attr('id');
 					if (srce_treeref!="") {
 						g_trees[srce_treeref].currentnode.push(nodeid);
@@ -4827,6 +4831,7 @@ g_actions['for-each-node'] = function (node)
 			}
 		});
 	}
+	$("#batch-log").append("<br>---- end of for-each-node "+srce_semtag);
 }
 
 

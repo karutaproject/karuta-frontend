@@ -201,7 +201,11 @@ UIFactory.User.getid_bylogin = function(login,type)
 		dataType : "xml",
 		url : serverBCK_API+"/users?username="+login,
 		success : function(data) {
-			result = $("user",data).attr("id");
+			const  users = $("user",data);
+			for (let i=0;i<users.length;i++){
+				if ($("username",users[i]).text()==login)
+					result = $(users[i]).attr("id");
+			}
 		}
 	});
 	return result;
