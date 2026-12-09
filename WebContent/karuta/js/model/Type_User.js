@@ -1358,25 +1358,25 @@ UIFactory["User"].changePhoneNumber = function()
 			contentType: "application/x-www-form-urlencoded",
 			url : url,
 			success : function(data) {
-				alertHTML(karutaStr[LANG]['saved']);
+				alertHTML(karutaStr[LANG]['sms-sent']);
 			},
 			error : function(data) {
-				alertHTML(karutaStr[LANG]['saved']);
+				alertHTML("ERROR");
 			}
 		});
 	}
 	catch (e) {
-		alertHTML(karutaStr[LANG]['saved']);
+		alertHTML("ERROR");
 	}
 };
 
 //==================================
-UIFactory["User"].comfirmPhoneNumber = function()
+UIFactory["User"].confirmPhoneNumber = function()
 //==================================
 {
 	try {
-		const number = $("#user_comfirm-number").val();
-		const url = serverBCK+"/sms/comfirm?number=" + number;
+		const number = $("#user_confirm-number").val();
+		const url = serverBCK+"/sms/confirm?number=" + number;
 		$.ajax({
 			async:false,
 			type : "POST",
@@ -1401,7 +1401,7 @@ UIFactory["User"].callChangePhoneNumber = function()
 {
 	const js1 = "$('#edit-window').modal('hide')";
 	const js2 = "UIFactory.User.changePhoneNumber()";
-	const js3 = "UIFactory.User.comfirmPhoneNumber()";
+	const js3 = "UIFactory.User.confirmPhoneNumber()";
 	const footer = "<button class='btn' onclick=\""+js1+";\">"+karutaStr[LANG]['Close']+"</button>";
 	$("#edit-window-footer").html(footer);
 	$("#edit-window-title").html(karutaStr[LANG]['change_phone_number']);
@@ -1411,12 +1411,12 @@ UIFactory["User"].callChangePhoneNumber = function()
 	html += "<div class='form-group row'>";
 	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone-number']+"</label>";
 	html += "  <div class='col-5'><input class='form-control' id='user_phone-number' type='text'></div>";
-	html += "  <div class='col-4'><button class='btn' onclick=\""+js2+";\">"+karutaStr[LANG]['Change']+"</button></div>";
+	html += "  <div class='col-4'><button type='button' class='btn' onclick=\""+js2+";\">"+karutaStr[LANG]['Change']+"</button></div>";
 	html += "</div>";
 	html += "<div>" + karutaStr[LANG]['confirm-string'] + "</div><br>";
 	html += "<div class='form-group row'>";
 	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['confirm-number']+"</label>";
-	html += "  <div class='col-5'><input class='form-control' id='user_comfirm-number' type='text'></div>";
+	html += "  <div class='col-5'><input class='form-control' id='user_confirm-number' type='text'></div>";
 	html += "  <div class='col-4'><button class='btn' onclick=\""+js3+";\">"+karutaStr[LANG]['button-send']+"</button></div>";
 	html += "</div>";
 	html += "</form>";

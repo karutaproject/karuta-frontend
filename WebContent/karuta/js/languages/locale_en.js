@@ -81,6 +81,7 @@ karutaStr['en']['password-mismatch']="The two passwords do not match.";
 karutaStr['en']['saved']="Saved";
 karutaStr['en']['password-sent']="A new password has been sent by email.";
 karutaStr['en']['code-sent']="A code has been sent by email.";
+karutaStr['en']['sms-sent']="A code has been sent by sms.";
 karutaStr['en']['message-code-text']="Your code :";
 karutaStr['en']['new-account']="You don't have an account?";
 karutaStr['en']['sign-up']="Sign Up!";

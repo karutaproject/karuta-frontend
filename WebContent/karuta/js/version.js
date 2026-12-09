@@ -2,8 +2,8 @@
 var karuta_version = "@project.version@";
 var karuta_date = "@build.timestamp@";
 
-const karuta_version_eportfolium = 'eportfolium-3.146.1';
-const karuta_date_eportfolium = '2026-12-06';
+const karuta_version_eportfolium = 'eportfolium-3.147.0';
+const karuta_date_eportfolium = '2026-12-09';
 
 var karuta_backend_version = "?";
 var karuta_backend_date = "?";
@@ -206,3 +206,4 @@ var karuta_fileserver_date = "?";
 // 3.145.0 FEAT Menu Get_multiple - function can be used in semtag - 2026-12-03 02:32:15
 // 3.146.0 FEAT - Utilities - 2026-12-04 01:53:26
 // 3.146.1 FIX - minor corrections - 2026-12-06 12:24:04
+// 3.147.0 FEAT - password sent by sms - 2026-12-09 02:08:22
