@@ -40,12 +40,14 @@ UIFactory["User"] = function( node )
 	this.lastname = $("lastname",node).text();
 	this.username = $("username",node).text();
 	this.email = $("email",node).text();
+	this.phone = $("phone-number",node).text();
 	this.password = sessionStorage.getItem('pwd');
 //	localStorage.setItem('pwd',"");
 	this.username_node = $("username",node);
 	this.firstname_node = $("firstname",node);
 	this.lastname_node = $("lastname",node);
 	this.email_node = $("email",node);
+	this.phone_node = $("phone-number",node);
 	this.password_node = $("password",node);
 	this.designer_node = $("designer",node);
 	this.admin_node = $("admin",node);
@@ -65,7 +67,8 @@ UIFactory["User"] = function( node )
 	this.attributes["firstname"] = this.firstname_node;
 	this.attributes["lastname"] = this.lastname_node;
 	this.attributes["email"] = this.email_node;
-	this.attributes["password"] = this.email_node;
+	this.attributes["phone"] = this.phone_node;
+	this.attributes["password"] = this.passwordl_node;
 	this.attributes["admin"] = this.admin_node;
 	this.attributes["sharer"] = this.sharer_node;
 	this.attributes["designer"] = this.designer_node;
@@ -508,6 +511,13 @@ UIFactory["User"].prototype.getEmail = function()
 }
 
 //==================================
+UIFactory["User"].prototype.getPhone = function()
+//==================================
+{
+	return this.phone_node.text();
+}
+
+//==================================
 UIFactory["User"].prototype.getSelector = function(attr,value,name,checked,disabled)
 //==================================
 {
@@ -677,6 +687,9 @@ UIFactory["User"].prototype.getView = function(dest,type,lang,gid)
 	}
 	if (type=='email') {
 		html = this.email_node.text();
+	}
+	if (type=='phone') {
+		html = this.phone_node.text();
 	}
 	if (type=='temporary' && USER.admin) {
 		html = "<td style='padding-left:4px;padding-right:4px'>"+this.username_node.text() +"</td>";
@@ -916,6 +929,7 @@ UIFactory["User"].prototype.getEditor = function(type,lang)
 	html += UIFactory["User"].getAttributeEditor(this.id,"lastname",this.lastname_node.text());
 	html += UIFactory["User"].getAttributeEditor(this.id,"firstname",this.firstname_node.text());
 	html += UIFactory["User"].getAttributeEditor(this.id,"email",this.email_node.text());
+	html += UIFactory["User"].getAttributeEditor(this.id,"phone",this.phone_node.text());
 	html +="<hr/>";
 	html += UIFactory["User"].getAttributeEditor(this.id,"username",this.username_node.text());
 	if (this.id>3){
@@ -996,6 +1010,7 @@ UIFactory["User"].callCreate = function()
 	html += UIFactory["User"].getAttributeCreator("lastname","");
 	html += UIFactory["User"].getAttributeCreator("firstname","");
 	html += UIFactory["User"].getAttributeCreator("email","");
+	html += UIFactory["User"].getAttributeCreator("phone","");
 	html +="<hr/>";
 	html += UIFactory["User"].getAttributeCreator("username","");
 	html += UIFactory["User"].getAttributeCreator("password","",true);
@@ -1140,6 +1155,7 @@ UIFactory["User"].create = function()
 	xml +="	<lastname>"+$("#user_lastname").val()+"</lastname>";
 	xml +="	<firstname>"+$("#user_firstname").val()+"</firstname>";
 	xml +="	<email>"+$("#user_email").val()+"</email>";
+	xml +="	<phone-number>"+$("#user_phone").val()+"</phone-number>";
 	xml +="	<other>"+$("#user_other").val()+"</other>";
 	xml +="	<password>"+$("#user_password").val()+"</password>";
 	xml +="	<active>"+$("input[name=user_active]:checked").val()+"</active>";
@@ -1208,6 +1224,7 @@ UIFactory["User"].createTestUser = function()
 	xml +="	<firstname>"+$("#user_firstname").val()+"</firstname>";
 	xml +="	<other>"+$("#user_other").val()+"</other>";
 	xml +="	<email>"+USER.email_node.text()+"</email>";
+	xml +="	<email>"+USER.phone_node.text()+"</email>";
 	xml +="	<password>"+$("#user_password").val()+"</password>";
 	xml +="	<active>1</active>";
 	xml +="	<admin>0</admin>";
@@ -1376,6 +1393,30 @@ UIFactory["User"].changeUserPhoneNumber = function(type,u,n)
 {
 	try {
 		const number= "%2B1" + g_variables[n].replaceAll("-","").replace(/\s+/g, "");
+		const userid = UIFactory.User.getid_bylogin(g_variables[u]); 
+		let xml = "";
+		xml +="<?xml version='1.0' encoding='UTF-8'?>";
+		xml +="<user>";
+		if (type=="register")
+			xml +="<phone-number>"+number+"</phone-number>";
+		else
+			xml +="<phone-number></phone-number>";
+		xml +="</user>";
+		$.ajax({
+			async : false,
+			type : "PUT",
+			contentType: "application/xml; charset=UTF-8",
+			dataType : "text",
+			url : serverBCK_API+"/users/user/"+userid,
+			data : xml,
+			success : function(data) {
+				alertHTML(karutaStr[LANG]['sms-sent']);
+			},
+			error : function(data) {
+				alertHTML("ERROR");
+			}
+		});
+/*
 		const url = (type=='register')? serverBCK+"/sms/register?number=" + number + "&userid="+g_variables[u] : serverBCK+"/sms/deregister?number=" + number + "&userid="+g_variables[u];
 		$.ajax({
 			async:false,
@@ -1389,6 +1430,7 @@ UIFactory["User"].changeUserPhoneNumber = function(type,u,n)
 				alertHTML("ERROR");
 			}
 		});
+*/
 	}
 	catch (e) {
 		alertHTML("ERROR");

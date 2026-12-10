@@ -434,6 +434,7 @@ karutaStr['en']['username']="Login";
 karutaStr['en']['lastname']="Last Name";
 karutaStr['en']['firstname']="First Name";
 karutaStr['en']['email']="Email";
+karutaStr['en']['phone']="Phone Number";
 karutaStr['en']['code']="Code";
 karutaStr['en']['change_password']="Change Password";
 karutaStr['en']['change_name']="Change Name";
