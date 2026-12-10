@@ -40,14 +40,14 @@ UIFactory["User"] = function( node )
 	this.lastname = $("lastname",node).text();
 	this.username = $("username",node).text();
 	this.email = $("email",node).text();
-	this.phone = $("phone-number",node).text();
+	this.phone = $("phone_number",node).text();
 	this.password = sessionStorage.getItem('pwd');
 //	localStorage.setItem('pwd',"");
 	this.username_node = $("username",node);
 	this.firstname_node = $("firstname",node);
 	this.lastname_node = $("lastname",node);
 	this.email_node = $("email",node);
-	this.phone_node = $("phone-number",node);
+	this.phone_node = $("phone_number",node);
 	this.password_node = $("password",node);
 	this.designer_node = $("designer",node);
 	this.admin_node = $("admin",node);
@@ -849,6 +849,8 @@ UIFactory["User"].parse_search = function(data)
 UIFactory["User"].update = function(userid,attribute,value)
 //==================================
 {
+	if (attribute=='phone')
+		value = "+1" + value.replaceAll("-","").replace(/\s+/g, "");
 	Users_byid[userid].attributes[attribute].text(value); // update attribute value
 	var node = Users_byid[userid].node;
 	var data = xml2string(node);
@@ -1155,7 +1157,7 @@ UIFactory["User"].create = function()
 	xml +="	<lastname>"+$("#user_lastname").val()+"</lastname>";
 	xml +="	<firstname>"+$("#user_firstname").val()+"</firstname>";
 	xml +="	<email>"+$("#user_email").val()+"</email>";
-	xml +="	<phone-number>"+$("#user_phone").val()+"</phone-number>";
+	xml +="	<phone_number>"+$("#user_phone").val()+"</phone_number>";
 	xml +="	<other>"+$("#user_other").val()+"</other>";
 	xml +="	<password>"+$("#user_password").val()+"</password>";
 	xml +="	<active>"+$("input[name=user_active]:checked").val()+"</active>";
@@ -1366,7 +1368,7 @@ UIFactory["User"].changePhoneNumber = function(type,userid)
 //==================================
 {
 	try {
-		const number = "%2B1" + $("#user_phone-number").val().replaceAll("-","").replace(/\s+/g, "");
+		const number = "+1" + $("#user_phone_number").val().replaceAll("-","").replace(/\s+/g, "");
 		
 		const url = (type=='register')? serverBCK+"/sms/register?number=" + number:serverBCK+"/sms/deregister?number=" + number;
 		$.ajax({
@@ -1392,15 +1394,15 @@ UIFactory["User"].changeUserPhoneNumber = function(type,u,n)
 //==================================
 {
 	try {
-		const number= "%2B1" + g_variables[n].replaceAll("-","").replace(/\s+/g, "");
+		const number= "+1" + g_variables[n].replaceAll("-","").replace(/\s+/g, "");
 		const userid = UIFactory.User.getid_bylogin(g_variables[u]); 
 		let xml = "";
 		xml +="<?xml version='1.0' encoding='UTF-8'?>";
 		xml +="<user>";
 		if (type=="register")
-			xml +="<phone-number>"+number+"</phone-number>";
+			xml +="<phone_number>"+number+"</phone_number>";
 		else
-			xml +="<phone-number></phone-number>";
+			xml +="<phone_number></phone_number>";
 		xml +="</user>";
 		$.ajax({
 			async : false,
@@ -1467,7 +1469,8 @@ UIFactory["User"].confirmUserPhoneNumber = function(u,c)
 //==================================
 {
 	try {
-		const url = serverBCK+"/sms/confirm?number=" + g_variables[c] + "&userid=" + g_variables[u];
+		const userid = UIFactory.User.getid_bylogin(g_variables[u]); 
+		const url = serverBCK+"/sms/confirm?number=" + g_variables[c] + "&userid=" + userid;
 		$.ajax({
 			async:false,
 			type : "POST",
@@ -1501,8 +1504,8 @@ UIFactory["User"].callChangePhoneNumber = function(type)
 	var html = "";
 	html += "<form id='metadata' class='form-horizontal'>";
 	html += "<div class='form-group row'>";
-	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone-number']+"</label>";
-	html += "  <div class='col-5'><input class='form-control' id='user_phone-number' type='text'></div>";
+	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone_number']+"</label>";
+	html += "  <div class='col-5'><input class='form-control' id='user_phone_number' type='text'></div>";
 	html += "  <div class='col-4'><button type='button' class='btn' onclick=\""+js2a+";\">"+karutaStr[LANG]['Change']+"</button> <button type='button' class='btn' onclick=\""+js2b+";\">"+karutaStr[LANG]['button-delete']+"</button></div>";
 	html += "</div>";
 	html += "<div>" + karutaStr[LANG]['confirm-string'] + "</div><br>";
