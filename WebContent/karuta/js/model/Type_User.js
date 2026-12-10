@@ -931,7 +931,15 @@ UIFactory["User"].prototype.getEditor = function(type,lang)
 	html += UIFactory["User"].getAttributeEditor(this.id,"lastname",this.lastname_node.text());
 	html += UIFactory["User"].getAttributeEditor(this.id,"firstname",this.firstname_node.text());
 	html += UIFactory["User"].getAttributeEditor(this.id,"email",this.email_node.text());
-	html += UIFactory["User"].getAttributeEditor(this.id,"phone",this.phone_node.text());
+	if (g_login_code == 'sms') {
+		html += UIFactory["User"].getAttributeEditor(this.id,"phone",this.phone_node.text());
+		const js3 = "UIFactory.User.confirmUserPhoneNumber()";
+		html += "<div class='form-group row'>";
+		html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['confirm-number']+"</label>";
+		html += "  <div class='col-5'><input class='form-control' id='user_confirm-number' type='text'></div>";
+		html += "  <div class='col-4'><button class='btn' onclick=\""+js3+";\">"+karutaStr[LANG]['button-send']+"</button></div>";
+		html += "</div>";
+	}
 	html +="<hr/>";
 	html += UIFactory["User"].getAttributeEditor(this.id,"username",this.username_node.text());
 	if (this.id>3){
@@ -1504,7 +1512,7 @@ UIFactory["User"].callChangePhoneNumber = function(type)
 	var html = "";
 	html += "<form id='metadata' class='form-horizontal'>";
 	html += "<div class='form-group row'>";
-	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone_number']+"</label>";
+	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone']+"</label>";
 	html += "  <div class='col-5'><input class='form-control' id='user_phone_number' type='text'></div>";
 	html += "  <div class='col-4'><button type='button' class='btn' onclick=\""+js2a+";\">"+karutaStr[LANG]['Change']+"</button> <button type='button' class='btn' onclick=\""+js2b+";\">"+karutaStr[LANG]['button-delete']+"</button></div>";
 	html += "</div>";
