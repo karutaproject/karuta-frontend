@@ -21,6 +21,7 @@ karutaStr['fr']['create_pdf_toc']="Créer PDF avec TdM";
 karutaStr['fr']['Update']="Éditer";
 karutaStr['fr']['Create']="Créer";
 karutaStr['fr']['Change']="Changer";
+karutaStr['fr']['Add-Change']="Ajouter/Changer";
 karutaStr['fr']['Save']="Enregistrer";
 karutaStr['fr']['OK']="Sauvegarder";
 karutaStr['fr']['Enter']="Entrer";
@@ -51,6 +52,7 @@ karutaStr["fr"]["button-change-password"] = "Changement de mot de passe";
 karutaStr["fr"]["button-change-name"] = "Changement votre nom";
 karutaStr["fr"]["button-new-window"] = "Ouvrir un nouvel onglet";
 karutaStr["fr"]["button-support"] = "Support technique";
+karutaStr["fr"]["button-register"] = "Enregistrer";
 karutaStr["fr"]["preview"] = "Aperçu";
 karutaStr['fr']['Add']="Ajouter";
 karutaStr['fr']['AddGroup']="Ajouter un groupe";
@@ -456,9 +458,11 @@ karutaStr['fr']['delete-empty-users']="Supprimer la sélection";
 karutaStr['fr']['c-a-s']="C/A/S/P";
 karutaStr['fr']['too-much-users']="Il y a plus de 200 utilisateurs actifs. Cliquez sur le bouton 'Voir' pour les afficher ou faites une recherche ci-dessus.";
 karutaStr['fr']['new-code']="Envoyez votre login. Vous recevrez une code pour vous connecter.";
-karutaStr['fr']['change_phone_number']="Changer le numéro de téléphone.";
-karutaStr['fr']['confirm-string']="Vous allez recevoir un numéro de confiration à saisir ci-dessous.";
+karutaStr['fr']['change_phone_number']="Gérer le numéro de téléphone";
+karutaStr['fr']['confirm-string']="Vous allez recevoir un numéro de confirmation à saisir ci-dessous.";
 karutaStr['fr']['confirm-number']="Numéro de confirmation";
+karutaStr['fr']['phone-explanation'] = "En ajoutant votre numéro de téléphone, vous recevrez votre code de connexion par sms.<br> Pour cela vous devez entrer votre numéro de cellulaire ci-dessous, puis cliquer sur Ajouter/Changer.<br>Vous recevrez alors un code confirmation pour enregister votre numéro. Saisir le code de confirmation et cliquer sur enregistrer.<br>Si vous supprimez votre numéro de cellulaire, vous recevrez à nouveau vos codes de connexion par courriel<br><br>";
+karutaStr['fr']['user-not-found']="ERREUR: Utilisateur non trouvé";
 
 //=========================================
 //========== ROLES ========================

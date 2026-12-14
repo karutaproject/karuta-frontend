@@ -1403,44 +1403,33 @@ UIFactory["User"].changeUserPhoneNumber = function(type,u,n)
 {
 	try {
 		const number= "+1" + g_variables[n].replaceAll("-","").replace(/\s+/g, "");
-		const userid = UIFactory.User.getid_bylogin(g_variables[u]); 
-		let xml = "";
-		xml +="<?xml version='1.0' encoding='UTF-8'?>";
-		xml +="<user>";
-		if (type=="register")
-			xml +="<phone_number>"+number+"</phone_number>";
-		else
-			xml +="<phone_number></phone_number>";
-		xml +="</user>";
-		$.ajax({
-			async : false,
-			type : "PUT",
-			contentType: "application/xml; charset=UTF-8",
-			dataType : "text",
-			url : serverBCK_API+"/users/user/"+userid,
-			data : xml,
-			success : function(data) {
-				alertHTML(karutaStr[LANG]['sms-sent']);
-			},
-			error : function(data) {
-				alertHTML("ERROR");
-			}
-		});
-/*
-		const url = (type=='register')? serverBCK+"/sms/register?number=" + number + "&userid="+g_variables[u] : serverBCK+"/sms/deregister?number=" + number + "&userid="+g_variables[u];
-		$.ajax({
-			async:false,
-			type : "POST",
-			contentType: "application/x-www-form-urlencoded",
-			url : url,
-			success : function(data) {
-				alertHTML(karutaStr[LANG]['sms-sent']);
-			},
-			error : function(data) {
-				alertHTML("ERROR");
-			}
-		});
-*/
+		const userid = UIFactory.User.getid_bylogin(g_variables[u]);
+		if (userid=="")
+			alertHTML(karutaStr[LANG]['user-notfound']);
+		else {
+			let xml = "";
+			xml +="<?xml version='1.0' encoding='UTF-8'?>";
+			xml +="<user>";
+			if (type=="register")
+				xml +="<phone_number>"+number+"</phone_number>";
+			else
+				xml +="<phone_number></phone_number>";
+			xml +="</user>";
+			$.ajax({
+				async : false,
+				type : "PUT",
+				contentType: "application/xml; charset=UTF-8",
+				dataType : "text",
+				url : serverBCK_API+"/users/user/"+userid,
+				data : xml,
+				success : function(data) {
+					alertHTML(karutaStr[LANG]['sms-sent']);
+				},
+				error : function(data) {
+					alertHTML("ERROR");
+				}
+			});
+		}
 	}
 	catch (e) {
 		alertHTML("ERROR");
@@ -1510,17 +1499,18 @@ UIFactory["User"].callChangePhoneNumber = function(type)
 	$("#edit-window-title").html(karutaStr[LANG]['change_phone_number']);
 	$("#edit-window-type").html("");
 	var html = "";
+	html += "<div class='phone-explanation'>" + karutaStr[LANG]['phone-explanation'] + "</div>";
 	html += "<form id='metadata' class='form-horizontal'>";
 	html += "<div class='form-group row'>";
 	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['phone']+"</label>";
 	html += "  <div class='col-5'><input class='form-control' id='user_phone_number' type='text'></div>";
-	html += "  <div class='col-4'><button type='button' class='btn' onclick=\""+js2a+";\">"+karutaStr[LANG]['Change']+"</button> <button type='button' class='btn' onclick=\""+js2b+";\">"+karutaStr[LANG]['button-delete']+"</button></div>";
+	html += "  <div class='col-4'><button type='button' class='btn' onclick=\""+js2a+";\">"+karutaStr[LANG]['Add-Change']+"</button> <button type='button' class='btn' onclick=\""+js2b+";\">"+karutaStr[LANG]['button-delete']+"</button></div>";
 	html += "</div>";
 	html += "<div>" + karutaStr[LANG]['confirm-string'] + "</div><br>";
 	html += "<div class='form-group row'>";
 	html += "  <label class='col-3 control-label'>"+karutaStr[LANG]['confirm-number']+"</label>";
 	html += "  <div class='col-5'><input class='form-control' id='user_confirm-number' type='text'></div>";
-	html += "  <div class='col-4'><button class='btn' onclick=\""+js3+";\">"+karutaStr[LANG]['button-send']+"</button></div>";
+	html += "  <div class='col-4'><button class='btn' onclick=\""+js3+";\">"+karutaStr[LANG]['button-register']+"</button></div>";
 	html += "</div>";
 	html += "</form>";
 	$("#edit-window-body").html(html);

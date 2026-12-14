@@ -2,8 +2,8 @@
 var karuta_version = "@project.version@";
 var karuta_date = "@build.timestamp@";
 
-const karuta_version_eportfolium = 'eportfolium-3.147.0';
-const karuta_date_eportfolium = '2026-12-09';
+const karuta_version_eportfolium = 'eportfolium-3.148.0';
+const karuta_date_eportfolium = '2026-12-14';
 
 var karuta_backend_version = "?";
 var karuta_backend_date = "?";
@@ -207,3 +207,4 @@ var karuta_fileserver_date = "?";
 // 3.146.0 FEAT - Utilities - 2026-12-04 01:53:26
 // 3.146.1 FIX - minor corrections - 2026-12-06 12:24:04
 // 3.147.0 FEAT - password sent by sms - 2026-12-09 02:08:22
+// 3.148.0 FEAT - password sent by sms - screen added - 2026-12-14 02:50:49

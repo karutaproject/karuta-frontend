@@ -271,6 +271,7 @@ function getNavBar(type,portfolioid,edit)
 				html += "			<i class='fas fa-user'></i>&nbsp;&nbsp;"+USER.firstname+" "+USER.lastname;
 				html += " 		</a>";
 				html += "		<div class='dropdown-menu dropdown-menu-right' aria-labelledby='userDropdown'>";
+				if (typeof g_nochange_password == "undefined" || !g_nochange_password)
 				html += "				<a class='dropdown-item' href=\"javascript:UIFactory['User'].callChangePassword()\">"+karutaStr[LANG]['change_password']+"</a>";
 				if (typeof g_login_code !== "undefined" && g_login_code=='sms')
 					html += "			<a class='dropdown-item' href=\"javascript:UIFactory['User'].callChangePhoneNumber()\">"+karutaStr[LANG]['change_phone_number']+"</a>";

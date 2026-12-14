@@ -21,6 +21,7 @@ karutaStr['en']['create_pdf_toc']="Create PDF with TOC";
 karutaStr['en']['Update']="Update";
 karutaStr['en']['Create']="Create";
 karutaStr['en']['Change']="Change";
+karutaStr['en']['Add-Change']="Add/Change";
 karutaStr['en']['Save']="Save";
 karutaStr['en']['OK']="OK";
 karutaStr['en']['Enter']="Enter";
@@ -51,6 +52,7 @@ karutaStr["en"]["button-change-password"] = "To change your password";
 karutaStr["en"]["button-change-name"] = "Change your name";
 karutaStr["en"]["button-new-window"] = "Open a new tab";
 karutaStr["en"]["button-support"] = "Technical Support";
+karutaStr["en"]["button-register"] = "Register";
 karutaStr["en"]["preview"] = "Preview";
 karutaStr['en']['Add']="Add";
 karutaStr['en']['AddGroup']="Add a Group";
@@ -456,9 +458,11 @@ karutaStr['en']['delete-empty-users']="Delete Selection";
 karutaStr['en']['c-a-s']="D/A/Su/Sh";
 karutaStr['en']['too-much-users']="There are more than 200 users. Click 'See' button to display them or search using the input above."
 karutaStr['en']['new-code']="Send your login.You will receive a code to connect."
-karutaStr['en']['change_phone_number']="Change Phone Number."
+karutaStr['en']['change_phone_number']="Manage Phone Number."
 karutaStr['en']['confirm-string']="You will receive a confirmation number to enter below.";
 karutaStr['en']['confirm-number']="Confirmation number";
+karutaStr['en']['phone-explanation'] = "By adding your phone number, you will receive your login code via SMS.<br> To do this, enter your mobile number below and click Add/Change.<br>You will then receive a confirmation code to register your number. Enter the confirmation code and click Register.<br>If you remove your phone number, you will once again receive your login code via email.<br><br>";
+karutaStr['en']['user-notfound']="ERROR: User not found";
 
 //=========================================
 //========== ROLES ========================

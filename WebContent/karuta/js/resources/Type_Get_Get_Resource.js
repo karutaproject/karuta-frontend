@@ -1365,14 +1365,14 @@ UIFactory["Get_Get_Resource"].prototype.parse = function(destid,type,langcode,da
 					input += "	<input type='checkbox' name='multiple_"+self.id+"'  uuid='"+uuid+"' value='"+value+"' code='"+original_code+"' portfoliocode='"+portfoliocode+"' class='multiple-item";
 					input += "' ";
 					if (srce=="resource") {
-						for (var j=0; j<languages.length;j++){
+						for (let j=0; j<languages.length;j++){
 							var elts = $("label[lang='"+languages[langcode]+"']",resource).text().split("|");
 							input += "label_"+languages[j]+"=\""+elts[2].substring(6)+"\" ";
 						}
 					}
 					else {
-						for (var j=0; j<languages.length;j++){
-							input += "label_"+languages[j]+"=\""+$(srce+"[lang='"+languages[j]+"']",resource).text()+"\" ";
+						for (let j=0; j<languages.length;j++){
+							input += "label_"+languages[j]+"=\""+$(srce+"[lang='"+languages[j]+"']",newTableau1[i][2]).text()+"\" ";
 						}
 					}
 					if (disabled)
