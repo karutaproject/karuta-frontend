@@ -461,7 +461,7 @@ karutaStr['fr']['new-code']="Envoyez votre login. Vous recevrez une code pour vo
 karutaStr['fr']['change_phone_number']="Gérer le numéro de téléphone";
 karutaStr['fr']['confirm-string']="Vous allez recevoir un numéro de confirmation à saisir ci-dessous.";
 karutaStr['fr']['confirm-number']="Numéro de confirmation";
-karutaStr['fr']['phone-explanation'] = "En ajoutant votre numéro de téléphone, vous recevrez votre code de connexion par sms.<br> Pour cela vous devez entrer votre numéro de cellulaire ci-dessous, puis cliquer sur Ajouter/Changer.<br>Vous recevrez alors un code confirmation pour enregister votre numéro. Saisir le code de confirmation et cliquer sur enregistrer.<br>Si vous supprimez votre numéro de cellulaire, vous recevrez à nouveau vos codes de connexion par courriel<br><br>";
+karutaStr['fr']['phone-explanation'] = "En ajoutant votre numéro de téléphone, vous recevrez vos codes de connexion par sms.<br> Pour cela vous devez entrer votre numéro de cellulaire ci-dessous, puis cliquer sur Ajouter/Changer.<br>Vous recevrez alors un numéro de confirmation pour enregister votre numéro. Saisir le numéro de confirmation et cliquer sur enregistrer.<br>Si vous supprimez votre numéro de cellulaire, vous recevrez à nouveau vos codes de connexion par courriel<br><br>";
 karutaStr['fr']['user-not-found']="ERREUR: Utilisateur non trouvé";
 
 //=========================================

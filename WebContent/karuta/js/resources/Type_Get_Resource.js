@@ -1713,8 +1713,8 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 			var select_item = $(html);
 			$(select_item).click(function (ev){
 				document.getElementById("button_"+langcode+self.id).defaultValue = "";
-				$("#button_"+langcode+self.id).html(html);
-				document.getElementById("button_"+langcode+self.id).value = "";
+				$("#button_"+langcode+self.id).html("");
+				$("#button_"+langcode+self.id).attr("value","");
 				document.getElementById("button_"+langcode+self.id).className = "btn btn-default select selected-label";
 				UIFactory["Get_Resource"].update(this,self,langcode);
 			});
@@ -1760,7 +1760,7 @@ UIFactory["Get_Resource"].prototype.parse = function(destid,type,langcode,data,d
 				if (code.indexOf("?")>-1) {
 					display_value = true;
 				}
-				code = cleanCode(code);
+//				code = cleanCode(code);
 				//------------------------------
 				var select_item = null;
 				if ($('code',resource).text().indexOf('----')>-1) {

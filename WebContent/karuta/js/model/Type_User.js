@@ -1376,7 +1376,7 @@ UIFactory["User"].changePhoneNumber = function(type,userid)
 //==================================
 {
 	try {
-		const number = "+1" + $("#user_phone_number").val().replaceAll("-","").replace(/\s+/g, "");
+		const number = "%2B1" + $("#user_phone_number").val().replaceAll("-","").replace(/\s+/g, "");
 		
 		const url = (type=='register')? serverBCK+"/sms/register?number=" + number:serverBCK+"/sms/deregister?number=" + number;
 		$.ajax({
@@ -1405,7 +1405,7 @@ UIFactory["User"].changeUserPhoneNumber = function(type,u,n)
 		const number= "+1" + g_variables[n].replaceAll("-","").replace(/\s+/g, "");
 		const userid = UIFactory.User.getid_bylogin(g_variables[u]);
 		if (userid=="")
-			alertHTML(karutaStr[LANG]['user-notfound']);
+			alertHTML(karutaStr[LANG]['user-not-found']);
 		else {
 			let xml = "";
 			xml +="<?xml version='1.0' encoding='UTF-8'?>";

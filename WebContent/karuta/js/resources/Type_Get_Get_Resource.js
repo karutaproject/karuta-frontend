@@ -1857,7 +1857,7 @@ UIFactory["Get_Get_Resource"].importMultiple = function(parentid,targetid,srce,f
 		parent = $(parent).parent();
 	}
 	var topid = $(parent).attr("id");
-	if ($(parent).prop("nodeName") == "asmUnit"){
+/*	if ($(parent).prop("nodeName") == "asmUnit"){
 		callback = UIFactory.Node.reloadUnit;
 		param2 = topid;
 		if ($("#page").attr('uuid')!=topid)
@@ -1869,6 +1869,7 @@ UIFactory["Get_Get_Resource"].importMultiple = function(parentid,targetid,srce,f
 		if ($("#page").attr('uuid')!=topid)
 			param3 = false;
 	}
+*/
 	for (var j=0; j<inputs.length;j++){
 		var code = $(inputs[j]).attr('code');
 		if (srce=='?' || srce=='parent-code' || srce=='##parentcode##')
@@ -1877,6 +1878,19 @@ UIFactory["Get_Get_Resource"].importMultiple = function(parentid,targetid,srce,f
 		if(fctjs!="")
 			eval(fctjs);
 	}
+	if ($(parent).prop("nodeName") == "asmUnit"){
+		param2 = topid;
+		if ($("#page").attr('uuid')!=topid)
+			param3 = false;
+		UIFactory.Node.reloadUnit(param2,param3);
+	}
+	else {
+		param2 = g_portfolio_rootid;
+		if ($("#page").attr('uuid')!=topid)
+			param3 = false;
+		UIFactory.Node.reloadStruct(param2,param3);
+	}
+
 	if (fct!=null && fct!="") {
 		fct(parentid);
 		UIFactory.Node.reloadUnit();
